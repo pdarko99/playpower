@@ -1,0 +1,64 @@
+<section class="reviews">
+
+  <!-- Rating Summary -->
+  <div class="reviews__summary">
+    <svg class="reviews__star" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <span class="reviews__rating">{{ listing.overallRating }}</span>
+    <span class="reviews__separator"> · </span>
+    <span class="reviews__count">{{ listing.reviewCount }} reviews</span>
+  </div>
+
+  <!-- Rating Categories -->
+  <div class="reviews__categories">
+    @for (category of listing.ratingCategories; track category.label) {
+      <div class="rating-category">
+        <span class="rating-category__label">{{ category.label }}</span>
+        <div class="rating-category__bar">
+          <div
+            class="rating-category__fill"
+            [style.width]="getProgressWidth(category.score)"
+          ></div>
+        </div>
+        <span class="rating-category__score">{{ category.score }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Review Cards -->
+  <div class="reviews__grid">
+    @for (review of listing.reviews; track review.id) {
+      <div class="review-card">
+        <div class="review-card__header">
+          <img
+            class="review-card__avatar"
+            [src]="review.avatar"
+            [alt]="review.name"
+          />
+          <div class="review-card__meta">
+            <span class="review-card__name">{{ review.name }}</span>
+            <span class="review-card__years">{{ review.yearsOnAirbnb }}</span>
+          </div>
+        </div>
+        <p class="review-card__date">{{ review.date }}</p>
+        <p
+          class="review-card__text"
+          [class.review-card__text--expanded]="isExpanded(review.id)"
+        >{{ review.text }}</p>
+        <button
+          class="review-card__toggle"
+          (click)="toggleExpand(review.id)"
+        >
+          {{ isExpanded(review.id) ? 'Show less' : 'Show more' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- Show All Button -->
+  <button class="reviews__btn">
+    Show all {{ listing.reviewCount }} reviews
+  </button>
+
+</section>

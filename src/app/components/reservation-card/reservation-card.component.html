@@ -1,0 +1,60 @@
+<!-- 10% off promo banner -->
+<div class="promo-banner">
+  <span class="promo-banner__icon" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="#4a9b57">
+      <path d="M21 11.5 12.5 3H4v8.5L12.5 20 21 11.5zM7 8.5A1.5 1.5 0 1 1 7 5.5a1.5 1.5 0 0 1 0 3z"/>
+    </svg>
+  </span>
+  <div class="promo-banner__text">
+    <p class="promo-banner__title">Get 10% off your next stay.</p>
+    <a class="promo-banner__terms">Terms apply</a>
+  </div>
+  <button class="promo-banner__claim" type="button">Claim</button>
+</div>
+
+<div class="reservation-card">
+  <!-- Price header -->
+  <div class="card-header">
+    <span class="price-total">₹{{ totalForStay }}</span>
+    <span class="price-for">&nbsp;for {{ nights }} nights</span>
+  </div>
+
+  <!-- Date + guests picker -->
+  <div class="date-picker-container">
+    <div class="date-grid">
+      <div class="date-field check-in">
+        <span class="field-label">CHECK-IN</span>
+        <span class="field-value">{{ checkIn }}</span>
+      </div>
+      <div class="date-field checkout">
+        <span class="field-label">CHECKOUT</span>
+        <span class="field-value">{{ checkOut }}</span>
+      </div>
+    </div>
+    <div class="guests-field">
+      <span class="field-label">GUESTS</span>
+      <div class="guests-value">
+        <span>{{ guests }} guests</span>
+        <span class="chevron" aria-hidden="true">&#8964;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free cancellation pill -->
+  <p class="cancellation-pill">Free cancellation before <strong>17 October</strong></p>
+
+  <!-- Reserve -->
+  <button class="reserve-btn" type="button">Reserve</button>
+
+  <p class="no-charge-notice">You won't be charged yet</p>
+</div>
+
+<!-- Report listing -->
+<a class="report-listing">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="4" y1="22" x2="4" y2="3" />
+    <path d="M4 4h13l-2 4 2 4H4" />
+  </svg>
+  Report this listing
+</a>

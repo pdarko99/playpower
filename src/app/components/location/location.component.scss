@@ -1,0 +1,146 @@
+.location-section {
+  padding: 8px 0;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 8px;
+}
+
+.location-name {
+  font-size: 16px;
+  color: #222222;
+  margin: 0 0 20px;
+}
+
+// ── Stylised map ───────────────────────────────────────────────────────────
+.map {
+  position: relative;
+  height: 480px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e9efe4; // land
+}
+
+// Diagonal water body on the left
+.map__water {
+  position: absolute;
+  inset: 0;
+  background: #a9cced;
+  clip-path: polygon(0 0, 42% 0, 26% 100%, 0 100%);
+}
+
+// Faint map grid lines
+.map__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 140px 140px;
+}
+
+.map__park {
+  position: absolute;
+  border-radius: 50%;
+  background: #cfe3b8;
+  opacity: 0.9;
+
+  &--1 { width: 150px; height: 150px; left: 28%; top: 38%; }
+  &--2 { width: 200px; height: 200px; left: 60%; top: 52%; }
+}
+
+.map__control {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease;
+
+  &:hover { transform: scale(1.04); }
+}
+
+.map__control--search {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+}
+
+.map__zoom {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .map__control { border-radius: 10px; }
+}
+
+.map__pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #222222;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.location-note {
+  font-size: 16px;
+  color: #222222;
+  margin: 20px 0 0;
+}
+
+.location-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 32px 0;
+}
+
+.location-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 16px;
+}
+
+.location-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #222222;
+  max-width: 760px;
+  margin: 0 0 16px;
+}
+
+.location-showmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222222;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover { color: #000; }
+}

@@ -1,0 +1,32 @@
+<div class="hero-gallery">
+  <!-- Large image on the left spanning 2 rows -->
+  <div class="gallery-item gallery-item--large" (click)="photoService.openPhotoTour()">
+    @if (photos[0]) {
+      <img [src]="photos[0].url" [alt]="photos[0].title" />
+      <div class="overlay"></div>
+    }
+  </div>
+
+  <!-- 4 smaller images on the right in a 2x2 grid -->
+  @for (photo of photos.slice(1); track photo.id; let i = $index) {
+    <div
+      class="gallery-item"
+      [class.gallery-item--top-right]="i === 1"
+      [class.gallery-item--bottom-right]="i === 3"
+      (click)="photoService.openPhotoTour()"
+    >
+      <img [src]="photo.url" [alt]="photo.title" />
+      <div class="overlay"></div>
+
+      @if (i === 3) {
+        <button class="show-all-btn" (click)="$event.stopPropagation(); photoService.openPhotoTour()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Show all photos
+        </button>
+      }
+    </div>
+  }
+</div>

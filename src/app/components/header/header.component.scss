@@ -1,0 +1,300 @@
+// ── Variables ──────────────────────────────────────────────────────────────────
+$pink:          #E31C5F;
+$border-color:  #DDDDDD;
+$text-primary:  #222222;
+$text-secondary:#717171;
+$header-height: 80px;
+$max-width:     1120px;
+
+// ── Host ───────────────────────────────────────────────────────────────────────
+:host {
+  display: block;
+}
+
+// ── Header shell ───────────────────────────────────────────────────────────────
+.header {
+  position: relative;
+  z-index: 10;
+  background: #ffffff;
+  border-bottom: 1px solid $border-color;
+  height: $header-height;
+}
+
+.header__inner {
+  max-width: $max-width;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+// ── Logo ───────────────────────────────────────────────────────────────────────
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  flex-shrink: 0;
+  outline-offset: 4px;
+  border-radius: 8px;
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-wordmark {
+    display: block;
+    color: $pink;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    // Airbnb wordmark sits slightly lower than the mark's optical centre
+    margin-top: 2px;
+  }
+
+  &:hover .logo-icon path {
+    fill: #d70466;
+  }
+
+  &:hover .logo-wordmark {
+    color: #e00b41;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pink;
+  }
+}
+
+// ── Search bar ─────────────────────────────────────────────────────────────────
+.header__search {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.search-bar__house {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  margin-left: 16px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid $border-color;
+  border-radius: 40px;
+  height: 48px;
+  padding: 0;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+  max-width: 560px;
+  width: 100%;
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pink;
+    outline-offset: 2px;
+  }
+}
+
+.search-bar__section {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-primary;
+  white-space: nowrap;
+  height: 100%;
+  flex-shrink: 0;
+  border-radius: 40px;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f7f7f7;
+  }
+
+  &--guests {
+    padding-right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.search-bar__guests-label {
+  color: $text-secondary;
+  font-weight: 400;
+}
+
+.search-bar__divider {
+  width: 1px;
+  height: 24px;
+  background: $border-color;
+  flex-shrink: 0;
+}
+
+.search-bar__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: $pink;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  .search-icon {
+    width: 14px;
+    height: 14px;
+    color: #ffffff;
+  }
+}
+
+// ── Right nav ──────────────────────────────────────────────────────────────────
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.header__nav-link {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-primary;
+  text-decoration: none;
+  border-radius: 24px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f7f7f7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pink;
+    outline-offset: 2px;
+  }
+}
+
+.header__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: $text-primary;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f7f7f7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pink;
+    outline-offset: 2px;
+  }
+
+  .globe-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.header__user-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 12px;
+  border: 1px solid $border-color;
+  border-radius: 24px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pink;
+    outline-offset: 2px;
+  }
+}
+
+.hamburger-icon {
+  display: flex;
+  align-items: center;
+  color: $text-primary;
+
+  .hamburger-svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.avatar-icon {
+  display: flex;
+  align-items: center;
+  color: #717171;
+
+  .avatar-svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+// ── Responsive ─────────────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .logo-wordmark {
+    display: none !important;
+  }
+
+  .header__nav-link {
+    display: none;
+  }
+
+  .header__icon-btn {
+    display: none;
+  }
+
+  .search-bar {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__inner {
+    padding: 0 16px;
+    gap: 8px;
+  }
+
+  .search-bar__section:not(.search-bar__section--guests) {
+    display: none;
+  }
+
+  .search-bar__divider {
+    display: none;
+  }
+}

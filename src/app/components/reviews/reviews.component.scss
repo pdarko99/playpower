@@ -1,0 +1,182 @@
+.reviews {
+  padding: 40px 0;
+  border-top: 1px solid #dddddd;
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 32px;
+  }
+
+  &__star {
+    color: #222222;
+    flex-shrink: 0;
+  }
+
+  &__rating {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222222;
+  }
+
+  &__separator {
+    font-size: 18px;
+    color: #222222;
+    margin: 0 2px;
+  }
+
+  &__count {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222222;
+  }
+
+  &__categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 16px 32px;
+    margin-bottom: 40px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 48px;
+    margin-bottom: 40px;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 1.5px solid #222222;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: #f7f7f7;
+    }
+  }
+}
+
+.rating-category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__label {
+    font-size: 14px;
+    color: #222222;
+    white-space: nowrap;
+    min-width: 90px;
+  }
+
+  &__bar {
+    width: 200px;
+    height: 4px;
+    background: #dddddd;
+    border-radius: 2px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    background: #222222;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  &__score {
+    font-size: 14px;
+    color: #222222;
+    white-space: nowrap;
+  }
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+  }
+
+  &__years {
+    font-size: 12px;
+    color: #717171;
+  }
+
+  &__date {
+    font-size: 13px;
+    color: #717171;
+    margin: 0;
+  }
+
+  &__text {
+    font-size: 14px;
+    color: #222222;
+    line-height: 1.6;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    &--expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    width: fit-content;
+
+    &:hover {
+      color: #717171;
+    }
+  }
+}

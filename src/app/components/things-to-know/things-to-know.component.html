@@ -1,0 +1,46 @@
+<section class="things-to-know" aria-label="Things to know">
+  <h2 class="things-to-know__title">Things to know</h2>
+
+  <div class="things-to-know__grid">
+    @for (col of columns; track col.title) {
+      <div class="know-col">
+        <span class="know-col__icon" aria-hidden="true">
+          @switch (col.icon) {
+            @case ('cancel') {
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="9.5" y1="14.5" x2="14.5" y2="18.5" />
+                <line x1="14.5" y1="14.5" x2="9.5" y2="18.5" />
+              </svg>
+            }
+            @case ('rules') {
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="8" r="5" />
+                <line x1="11.5" y1="11.5" x2="21" y2="21" />
+                <line x1="17" y1="15" x2="21" y2="15" />
+              </svg>
+            }
+            @case ('safety') {
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z" />
+              </svg>
+            }
+          }
+        </span>
+        <h3 class="know-col__title">{{ col.title }}</h3>
+        <div class="know-col__lines">
+          @for (line of col.lines; track $index) {
+            <p class="know-col__line">{{ line }}</p>
+          }
+        </div>
+        <button class="know-col__more">Learn more</button>
+      </div>
+    }
+  </div>
+</section>

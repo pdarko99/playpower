@@ -1,0 +1,51 @@
+<section class="location-section" aria-label="Where you'll be">
+  <h2 class="section-title">Where you'll be</h2>
+  <p class="location-name">{{ listing.location }}</p>
+
+  <!-- Stylised map -->
+  <div class="map" role="img" aria-label="Approximate map location of the listing in Candolim, Goa">
+    <div class="map__water"></div>
+    <div class="map__grid" aria-hidden="true"></div>
+    <div class="map__park map__park--1" aria-hidden="true"></div>
+    <div class="map__park map__park--2" aria-hidden="true"></div>
+
+    <button class="map__control map__control--search" aria-label="Search this area">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+    </button>
+
+    <div class="map__zoom" aria-hidden="true">
+      <button class="map__control" aria-label="Zoom in">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="map__control" aria-label="Zoom out">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
+    <span class="map__pin" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 11l9-8 9 8" /><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9" /><path d="M10 20v-5h4v5" />
+      </svg>
+    </span>
+  </div>
+
+  <p class="location-note">Exact location will be provided after booking.</p>
+
+  <hr class="location-divider" />
+
+  <h3 class="location-subtitle">Neighbourhood highlights</h3>
+  <p class="location-description">{{ listing.neighbourhood }}</p>
+  <button class="location-showmore">
+    Show more
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  </button>
+</section>

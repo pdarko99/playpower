@@ -1,0 +1,44 @@
+<app-header />
+<app-section-nav />
+
+<main class="listing-main">
+  <div class="container">
+    <app-hero-gallery id="section-photos" />
+
+    <div class="listing-content">
+      <div class="listing-content__main">
+        <app-property-info />
+        <hr class="divider" />
+        <app-amenities id="section-amenities" />
+        <hr class="divider" />
+        <app-calendar />
+      </div>
+
+      <aside class="listing-content__sidebar">
+        <app-reservation-card />
+      </aside>
+    </div>
+
+    <!-- Full-width sections below the two-column area -->
+    <hr class="divider" />
+    <app-reviews id="section-reviews" />
+    <hr class="divider" />
+    <app-location id="section-location" />
+    <hr class="divider" />
+    <app-host-profile />
+    <hr class="divider" />
+    <app-things-to-know />
+    <hr class="divider" />
+    <app-nearby />
+  </div>
+</main>
+
+<app-footer />
+
+@if (photoService.isPhotoTourOpen()) {
+  <app-photo-tour />
+}
+
+@if (photoService.isLightboxOpen()) {
+  <app-lightbox />
+}

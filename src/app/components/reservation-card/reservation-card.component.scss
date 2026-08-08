@@ -1,0 +1,202 @@
+:host {
+  position: sticky;
+  top: 100px;
+  display: block;
+}
+
+// ── 10% off promo banner ────────────────────────────────────────────────────
+.promo-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background: #ffffff;
+}
+
+.promo-banner__icon {
+  flex-shrink: 0;
+  display: flex;
+}
+
+.promo-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.promo-banner__title {
+  font-size: 14px;
+  color: #222222;
+  margin: 0;
+}
+
+.promo-banner__terms {
+  font-size: 14px;
+  color: #222222;
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.promo-banner__claim {
+  flex-shrink: 0;
+  border: none;
+  background: #f7f7f7;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+  cursor: pointer;
+
+  &:hover { background: #ebebeb; }
+}
+
+// ── Reservation card ────────────────────────────────────────────────────────
+.reservation-card {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 24px;
+  background: #ffffff;
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.price-total {
+  font-size: 22px;
+  font-weight: 600;
+  color: #222222;
+  text-decoration: underline;
+}
+
+.price-for {
+  font-size: 16px;
+  font-weight: 400;
+  color: #222222;
+}
+
+// ── Date + guests picker ────────────────────────────────────────────────────
+.date-picker-container {
+  border: 1px solid #b0b0b0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.date-field {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+
+  &:hover { background: #f7f7f7; }
+
+  &.check-in {
+    border-right: 1px solid #b0b0b0;
+    border-bottom: 1px solid #b0b0b0;
+  }
+
+  &.checkout { border-bottom: 1px solid #b0b0b0; }
+}
+
+.guests-field {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+
+  &:hover { background: #f7f7f7; }
+}
+
+.guests-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #222222;
+}
+
+.chevron {
+  font-size: 18px;
+  color: #222222;
+  line-height: 1;
+}
+
+.field-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #717171;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.field-value {
+  font-size: 14px;
+  color: #222222;
+}
+
+// ── Free cancellation pill ──────────────────────────────────────────────────
+.cancellation-pill {
+  background: #f7f7f7;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #222222;
+  padding: 12px;
+  margin: 0 0 16px;
+
+  strong { font-weight: 600; }
+}
+
+// ── Reserve button ──────────────────────────────────────────────────────────
+.reserve-btn {
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(to right, #e61e4d 0%, #e31c5f 50%, #d70466 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover { opacity: 0.9; }
+  &:active { opacity: 0.8; }
+}
+
+.no-charge-notice {
+  text-align: center;
+  font-size: 14px;
+  color: #717171;
+  margin: 12px 0 0;
+}
+
+// ── Report listing ──────────────────────────────────────────────────────────
+.report-listing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0 0;
+  font-size: 14px;
+  color: #717171;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover { color: #222222; }
+}

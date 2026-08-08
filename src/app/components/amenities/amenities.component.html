@@ -1,0 +1,18 @@
+<section class="amenities">
+  <h2 class="amenities__title">What this place offers</h2>
+
+  <div class="amenities__grid">
+    @for (amenity of visibleAmenities(); track amenity.icon) {
+      <div class="amenity-item">
+        <span class="amenity-item__icon" [innerHTML]="getIcon(amenity.icon)"></span>
+        <span class="amenity-item__label">{{ amenity.label }}</span>
+      </div>
+    }
+  </div>
+
+  @if (!showAll()) {
+    <button class="amenities__btn" (click)="toggleShowAll()">
+      Show all {{ totalCount }} amenities
+    </button>
+  }
+</section>

@@ -1,0 +1,127 @@
+.calendar-section {
+  padding: 8px 0;
+}
+
+.calendar-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.calendar-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.calendar-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.calendar-months {
+  display: flex;
+  gap: 56px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.calendar-month {
+  flex: 0 0 auto;
+}
+
+.calendar-month__label {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.calendar-grid {
+  border-collapse: collapse;
+}
+
+.calendar-weekday {
+  width: 44px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.calendar-cell {
+  padding: 0;
+  text-align: center;
+}
+
+.calendar-day {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border: 2px solid var(--text-primary);
+    background: transparent;
+  }
+}
+
+.calendar-day--past,
+.calendar-day:disabled {
+  color: #c2c2c2;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.calendar-nav {
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: #f7f7f7;
+  }
+
+  &--prev { left: 0; }
+  &--next { right: 0; }
+}
+
+.calendar-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.calendar-clear {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px;
+
+  &:hover { color: #000; }
+}

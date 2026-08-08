@@ -1,0 +1,102 @@
+.hero-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 12px;
+
+  // Right-side 2x2 sub-grid
+  // We need 4 right cells, so we use a nested approach via grid placement
+  // Column 1: large image spans 2 rows
+  // Column 2: split into another 2x2 grid (2 sub-columns, 2 rows)
+  grid-template-areas:
+    "large top-left    top-right"
+    "large bottom-left bottom-right";
+
+  grid-template-columns: 1fr 1fr 1fr;
+
+  .gallery-item {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.25s ease;
+    }
+
+    &:hover {
+      .overlay {
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      img {
+        transform: scale(1.02);
+      }
+    }
+
+    // Large image: left column, spans both rows
+    &--large {
+      grid-area: large;
+      border-radius: 12px 0 0 12px;
+    }
+
+    // Top-right corner cell
+    &--top-right {
+      border-radius: 0 12px 0 0;
+    }
+
+    // Bottom-right corner cell
+    &--bottom-right {
+      border-radius: 0 0 12px 0;
+    }
+  }
+
+  // Assign grid areas to the 4 right-side items (indices 0–3 of the sliced array)
+  // i=0 → top-left, i=1 → top-right, i=2 → bottom-left, i=3 → bottom-right
+  .gallery-item:nth-child(2) { grid-area: top-left; }
+  .gallery-item:nth-child(3) { grid-area: top-right; }
+  .gallery-item:nth-child(4) { grid-area: bottom-left; }
+  .gallery-item:nth-child(5) { grid-area: bottom-right; }
+}
+
+.show-all-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #fff;
+  color: #222;
+  border: 1.5px solid #222;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 10;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: #f7f7f7;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+}

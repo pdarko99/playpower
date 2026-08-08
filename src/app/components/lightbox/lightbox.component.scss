@@ -1,0 +1,141 @@
+// Lightbox Overlay
+.lightbox-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  user-select: none;
+}
+
+// ── Top Bar ─────────────────────────────────────────────────────────────────
+.lightbox__top-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.lightbox__close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: opacity 150ms ease, background-color 150ms ease;
+  flex-shrink: 0;
+
+  &:hover {
+    opacity: 0.75;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  svg {
+    display: block;
+    pointer-events: none;
+  }
+}
+
+.lightbox__counter {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lightbox__spacer {
+  width: 40px;
+  flex-shrink: 0;
+}
+
+// ── Stage: prev / photo / next ───────────────────────────────────────────────
+.lightbox__stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 16px 24px;
+  min-height: 0;
+}
+
+// ── Navigation Buttons ───────────────────────────────────────────────────────
+.lightbox__nav-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #222222;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  align-self: center;
+
+  &:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  svg {
+    display: block;
+    pointer-events: none;
+  }
+
+  &--prev {}
+  &--next {}
+}
+
+// ── Photo Container ──────────────────────────────────────────────────────────
+.lightbox__photo-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lightbox__photo {
+  display: block;
+  max-width: 90vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox__caption {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  letter-spacing: 0.01em;
+}

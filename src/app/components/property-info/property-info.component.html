@@ -1,0 +1,257 @@
+<article class="property-info" aria-label="Property information">
+
+  <!-- Section 1: Title row -->
+  <section class="section title-section" aria-labelledby="property-title">
+    <h1 id="property-title" class="property-title">{{ listing.title }}</h1>
+    <div class="title-actions" role="group" aria-label="Property actions">
+      <button type="button" class="action-btn" aria-label="Share this property">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="action-icon"
+          aria-hidden="true"
+          focusable="false"
+          width="16"
+          height="16"
+        >
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+        <span>Share</span>
+      </button>
+      <button type="button" class="action-btn" aria-label="Save this property to wishlist">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="action-icon"
+          aria-hidden="true"
+          focusable="false"
+          width="16"
+          height="16"
+        >
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+        <span>Save</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Section 2: Property subtitle -->
+  <section class="section subtitle-section" aria-label="Property overview">
+    <p class="property-subtitle">{{ listing.subtitle }}</p>
+    <p class="property-meta">
+      {{ listing.guests }} guests
+      <span class="dot" aria-hidden="true">&nbsp;·&nbsp;</span>
+      {{ listing.bedrooms }} bedroom
+      <span class="dot" aria-hidden="true">&nbsp;·&nbsp;</span>
+      {{ listing.beds }} bed
+      <span class="dot" aria-hidden="true">&nbsp;·&nbsp;</span>
+      {{ listing.bathrooms }} bathroom
+    </p>
+  </section>
+
+  <!-- Section 3: Overall rating banner -->
+  <section class="section rating-section" aria-label="Guest ratings">
+    <div class="rating-banner">
+      <div class="rating-left">
+        <div class="rating-score-block">
+          <img src="images/ui/laurel-left.png" alt="" class="rating-laurel rating-laurel--left" aria-hidden="true" />
+          <span class="rating-score" [attr.aria-label]="'Rating: ' + listing.overallRating + ' out of 5'">{{ listing.overallRating }}</span>
+          <img src="images/ui/laurel-right.png" alt="" class="rating-laurel rating-laurel--right" aria-hidden="true" />
+        </div>
+        <div class="rating-badge-block">
+          <span class="guest-favourite-badge">Guest favourite</span>
+          <p class="rating-description">One of the most loved homes on Airbnb based on ratings, reviews, and reliability</p>
+        </div>
+      </div>
+      <div class="rating-divider" role="separator" aria-hidden="true"></div>
+      <div class="rating-right" [attr.aria-label]="listing.reviewCount + ' reviews'">
+        <div class="review-dots" aria-hidden="true">
+          <span class="review-dot"></span>
+          <span class="review-dot"></span>
+          <span class="review-dot"></span>
+          <span class="review-dot"></span>
+          <span class="review-dot"></span>
+        </div>
+        <p class="review-count">{{ listing.reviewCount }}<br /><span class="review-label">Reviews</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Host info -->
+  <section class="section host-section" aria-label="Host information">
+    <div class="host-info">
+      <img
+        [src]="listing.host.avatar"
+        [alt]="'Host ' + listing.host.name"
+        class="host-avatar"
+        width="48"
+        height="48"
+        loading="lazy"
+      />
+      <div class="host-details">
+        <p class="host-name">Hosted by {{ listing.host.name }}</p>
+        <p class="host-meta">
+          @if (listing.host.isSuperhost) {
+            Superhost
+            <span class="dot" aria-hidden="true">&nbsp;·&nbsp;</span>
+          }
+          {{ listing.host.yearsHosting }} years hosting
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Highlights -->
+  <section class="section highlights-section" aria-label="Property highlights">
+    <ul class="highlights-list" role="list">
+      @for (highlight of listing.highlights; track highlight.title) {
+        <li class="highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            @if (highlight.icon === 'self_checkin') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                <circle cx="12" cy="16" r="1" />
+              </svg>
+            }
+            @if (highlight.icon === 'location') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            }
+            @if (highlight.icon === 'cancel') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+              </svg>
+            }
+            @if (highlight.icon === 'patio') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <path d="M12 3v3" />
+                <path d="M3 11a9 9 0 0 1 18 0z" />
+                <path d="M12 11v10" />
+                <path d="M9 21h6" />
+              </svg>
+            }
+            @if (highlight.icon === 'ac') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <line x1="12" y1="2" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M5 5l14 14M19 5L5 19" />
+              </svg>
+            }
+          </span>
+          <div class="highlight-text">
+            <p class="highlight-title">{{ highlight.title }}</p>
+            <p class="highlight-description">{{ highlight.description }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- Section 6: Description -->
+  <section class="section description-section" aria-label="Property description">
+    <div
+      class="description-text"
+      [class.description-expanded]="showMore()"
+      [attr.aria-expanded]="showMore()"
+    >
+      {{ listing.description }}
+    </div>
+    <button
+      type="button"
+      class="show-more-btn"
+      (click)="toggleShowMore()"
+      [attr.aria-label]="showMore() ? 'Show less description' : 'Show more description'"
+    >
+      {{ showMore() ? 'Show less' : 'Show more' }}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="show-more-icon"
+        [class.rotated]="showMore()"
+        aria-hidden="true"
+        focusable="false"
+        width="14"
+        height="14"
+      >
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  </section>
+
+</article>

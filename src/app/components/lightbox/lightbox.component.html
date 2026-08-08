@@ -1,0 +1,79 @@
+@if (photoService.isLightboxOpen()) {
+  <div
+    class="lightbox-backdrop"
+    @overlayFade
+    (click)="onBackdropClick($event)"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo lightbox"
+  >
+    <!-- Top Controls -->
+    <div class="lightbox__top-bar">
+      <!-- Close Button (top-left) -->
+      <button
+        class="lightbox__close-btn"
+        (click)="photoService.closeLightbox()"
+        aria-label="Close lightbox"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Photo Counter (top-center) -->
+      <div class="lightbox__counter">
+        {{ currentIndex + 1 }} / {{ totalPhotos }}
+      </div>
+
+      <!-- Spacer to balance layout -->
+      <div class="lightbox__spacer"></div>
+    </div>
+
+    <!-- Main Photo Area -->
+    <div class="lightbox__stage">
+      <!-- Previous Button -->
+      <button
+        class="lightbox__nav-btn lightbox__nav-btn--prev"
+        (click)="photoService.previousPhoto()"
+        aria-label="Previous photo"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <!-- Photo -->
+      @if (currentPhoto) {
+        <div class="lightbox__photo-container">
+          <img
+            class="lightbox__photo"
+            [@photoFade]="currentIndex"
+            [src]="currentPhoto.url"
+            [alt]="currentPhoto.title"
+          />
+          @if (currentPhoto.title) {
+            <p class="lightbox__caption">{{ currentPhoto.title }}</p>
+          }
+        </div>
+      }
+
+      <!-- Next Button -->
+      <button
+        class="lightbox__nav-btn lightbox__nav-btn--next"
+        (click)="photoService.nextPhoto()"
+        aria-label="Next photo"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+}

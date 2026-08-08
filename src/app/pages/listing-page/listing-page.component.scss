@@ -1,0 +1,32 @@
+.listing-main {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.listing-content {
+  display: flex;
+  gap: 80px;
+  margin-top: 32px;
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__sidebar {
+    width: 372px;
+    flex-shrink: 0;
+  }
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #DDDDDD;
+  margin: 32px 0;
+}

@@ -1,0 +1,108 @@
+.section-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.section-nav--visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.section-nav__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+// ── Tabs ────────────────────────────────────────────────────────────────────
+.section-nav__tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.section-nav__tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0 8px;
+  height: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    height: 2px;
+    background: transparent;
+  }
+
+  &:hover::after { background: var(--border-color); }
+
+  &--active::after { background: var(--text-primary); }
+  &--active:hover::after { background: var(--text-primary); }
+}
+
+// ── CTA ─────────────────────────────────────────────────────────────────────
+.section-nav__cta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.section-nav__price-line {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin: 0;
+
+  strong { font-weight: 600; }
+}
+
+.section-nav__rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--text-primary);
+  margin: 2px 0 0;
+}
+
+.section-nav__star {
+  font-size: 11px;
+}
+
+.section-nav__reserve {
+  height: 42px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(to right, #e61e4d 0%, #e31c5f 50%, #d70466 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover { opacity: 0.92; }
+}

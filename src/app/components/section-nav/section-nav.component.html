@@ -1,0 +1,26 @@
+<div class="section-nav" [class.section-nav--visible]="visible()">
+  <div class="section-nav__inner">
+    <nav class="section-nav__tabs" aria-label="Sections">
+      @for (s of sections; track s.id) {
+        <button
+          class="section-nav__tab"
+          [class.section-nav__tab--active]="active() === s.id"
+          (click)="goto(s.id)"
+        >{{ s.label }}</button>
+      }
+    </nav>
+
+    <div class="section-nav__cta">
+      <div class="section-nav__price">
+        <p class="section-nav__price-line">
+          <strong>{{ priceLabel }}</strong> for 5 nights
+        </p>
+        <p class="section-nav__rating">
+          <span class="section-nav__star" aria-hidden="true">★</span>
+          {{ listing.overallRating }} · {{ listing.reviewCount }} reviews
+        </p>
+      </div>
+      <button class="section-nav__reserve" (click)="goto('section-photos')">Reserve</button>
+    </div>
+  </div>
+</div>

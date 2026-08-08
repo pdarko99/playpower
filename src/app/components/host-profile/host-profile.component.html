@@ -1,0 +1,115 @@
+<section class="host-profile" aria-label="Meet your host">
+  <h2 class="host-profile__title">Meet your host</h2>
+
+  <div class="host-profile__layout">
+    <!-- Left: host card + facts -->
+    <div class="host-profile__col-left">
+      <div class="host-card">
+        <div class="host-card__main">
+          <div class="host-card__avatar-wrap">
+            <img
+              class="host-card__avatar"
+              [src]="host.avatar"
+              [alt]="'Host ' + host.name"
+              width="104"
+              height="104"
+              loading="lazy"
+            />
+            @if (host.verified) {
+              <span class="host-card__badge" aria-label="Identity verified">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="3.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+            }
+          </div>
+          <div class="host-card__identity">
+            <p class="host-card__name">{{ host.name }}</p>
+            <p class="host-card__role">Host</p>
+          </div>
+        </div>
+
+        <ul class="host-card__stats" role="list">
+          <li class="host-stat">
+            <span class="host-stat__value">{{ host.reviewCount | number }}</span>
+            <span class="host-stat__label">Reviews</span>
+          </li>
+          <li class="host-stat host-stat--rating">
+            <span class="host-stat__value">
+              {{ host.rating }}
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                   fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </span>
+            <span class="host-stat__label">Rating</span>
+          </li>
+          <li class="host-stat">
+            <span class="host-stat__value">{{ host.yearsHosting }}</span>
+            <span class="host-stat__label">{{ host.yearsHosting === 1 ? 'Year' : 'Years' }} hosting</span>
+          </li>
+        </ul>
+      </div>
+
+      <ul class="host-facts" role="list">
+        @for (fact of host.facts; track fact.text) {
+          <li class="host-fact">
+            <span class="host-fact__icon" aria-hidden="true">
+              @if (fact.icon === 'balloon') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0-6 6c0 4 3.5 7 6 7s6-3 6-7a6 6 0 0 0-6-6z" />
+                  <path d="M12 16v2" />
+                  <path d="M10.5 20.5c.5-.8 2.5-.8 3 0" />
+                </svg>
+              }
+              @if (fact.icon === 'school') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 9l10-4 10 4-10 4-10-4z" />
+                  <path d="M6 11v5c0 1 2.5 2.5 6 2.5s6-1.5 6-2.5v-5" />
+                </svg>
+              }
+            </span>
+            <span class="host-fact__text">{{ fact.text }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Right: co-hosts + host details -->
+    <div class="host-profile__col-right">
+      @if (host.coHosts.length) {
+        <h3 class="host-profile__subhead">Co-Hosts</h3>
+        <ul class="cohosts" role="list">
+          @for (co of host.coHosts; track co.name) {
+            <li class="cohost">
+              @if (co.avatar) {
+                <img class="cohost__avatar" [src]="co.avatar" [alt]="co.name" width="40" height="40" loading="lazy" />
+              } @else {
+                <span class="cohost__avatar cohost__avatar--letter" [style.background]="co.color" aria-hidden="true">{{ co.initial }}</span>
+              }
+              <span class="cohost__name">{{ co.name }}</span>
+            </li>
+          }
+        </ul>
+      }
+
+      <h3 class="host-profile__subhead host-profile__subhead--details">Host details</h3>
+      <p class="host-profile__meta-line">Response rate: 100%</p>
+      <p class="host-profile__meta-line">Responds within an hour</p>
+
+      <button class="host-profile__message-btn">Message host</button>
+
+      <p class="host-profile__payment-note" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z" />
+        </svg>
+        <span>To help protect your payment, always use Airbnb to send money and communicate with hosts.</span>
+      </p>
+    </div>
+  </div>
+</section>

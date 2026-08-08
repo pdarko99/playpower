@@ -1,0 +1,232 @@
+.host-profile {
+  padding: 8px 0;
+}
+
+.host-profile__title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 24px;
+}
+
+.host-profile__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+// ── Host card ──────────────────────────────────────────────────────────────
+.host-card {
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.host-card__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.host-card__avatar-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+}
+
+.host-card__avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.host-card__badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--airbnb-pink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.host-card__identity {
+  margin-top: 14px;
+}
+
+.host-card__name {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.host-card__role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 6px 0 0;
+}
+
+.host-card__stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.host-stat {
+  padding: 10px 0;
+
+  & + & {
+    border-top: 1px solid var(--border-light);
+  }
+}
+
+.host-stat__value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.host-stat__label {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+// ── Host facts ─────────────────────────────────────────────────────────────
+.host-facts {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.host-fact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.host-fact__icon {
+  color: var(--text-primary);
+  flex-shrink: 0;
+  display: flex;
+}
+
+// ── Co-hosts ───────────────────────────────────────────────────────────────
+.host-profile__subhead {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+
+  &--details {
+    margin-top: 28px;
+  }
+}
+
+.cohosts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 24px;
+}
+
+.cohost {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cohost__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cohost__avatar--letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cohost__name {
+  font-size: 15px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ── Details ────────────────────────────────────────────────────────────────
+.host-profile__meta-line {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.host-profile__message-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 24px;
+  background: var(--bg-gray);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover { background: #ebebeb; }
+}
+
+.host-profile__payment-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 24px 0 0;
+
+  svg { flex-shrink: 0; color: var(--text-secondary); }
+}
+
+@media (max-width: 744px) {
+  .host-profile__layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .cohosts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

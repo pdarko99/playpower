@@ -1,0 +1,197 @@
+// Photo Tour Overlay
+.photo-tour {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+
+  // ── Top Bar ──────────────────────────────────────────────────────────────
+  &__topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #ebebeb;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  &__close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #222222;
+    transition: background-color 150ms ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: #f7f7f7;
+    }
+
+    svg {
+      display: block;
+      pointer-events: none;
+    }
+  }
+
+  // ── Category Tabs ─────────────────────────────────────────────────────────
+  &__tabs {
+    flex-shrink: 0;
+    border-bottom: 1px solid #ebebeb;
+    background: #ffffff;
+    position: sticky;
+    top: 69px; // height of topbar
+    z-index: 9;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__tabs-inner {
+    display: flex;
+    align-items: stretch;
+    padding: 0 24px;
+    gap: 0;
+    min-width: max-content;
+  }
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 16px 14px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    color: #717171;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 150ms ease, border-color 150ms ease;
+    line-height: 1;
+
+    &:hover {
+      color: #222222;
+    }
+
+    &--active {
+      font-weight: 600;
+      color: #222222;
+      border-bottom-color: #222222;
+    }
+  }
+
+  // ── Scrollable Content ────────────────────────────────────────────────────
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+
+  &__inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  // ── Category Section ──────────────────────────────────────────────────────
+  &__category {
+    margin-bottom: 48px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__category-header {
+    margin-bottom: 20px;
+  }
+
+  &__category-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #222222;
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+
+  &__category-subtitle {
+    font-size: 14px;
+    color: #717171;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  // ── Photos ────────────────────────────────────────────────────────────────
+  &__photos {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  &__photo-wrapper {
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:hover {
+      .photo-tour__photo-overlay {
+        opacity: 1;
+      }
+
+      .photo-tour__photo {
+        transform: scale(1.01);
+      }
+    }
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: transform 300ms ease;
+  }
+
+  &__photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 200ms ease;
+    border-radius: 8px;
+    color: #ffffff;
+
+    svg {
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+  }
+}
